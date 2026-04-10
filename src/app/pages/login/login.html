@@ -1,0 +1,40 @@
+<div class="contact-form">
+  <h2>Login</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+    <!-- EMAIL -->
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email" placeholder="Your email">
+
+    <div class="error" *ngIf="submitted && loginForm.controls.email.errors">
+      <div *ngIf="loginForm.controls.email.errors?.['required']">
+        Email is required.
+      </div>
+      <div *ngIf="loginForm.controls.email.errors?.['email']">
+        Invalid email format.
+      </div>
+    </div>
+
+    <!-- PASSWORD -->
+    <label for="password">Password</label>
+    <input id="password" type="password" formControlName="password" placeholder="Your password">
+
+    <div class="error" *ngIf="submitted && loginForm.controls.password.errors">
+      <div *ngIf="loginForm.controls.password.errors?.['required']">
+        Password is required.
+      </div>
+      <div *ngIf="loginForm.controls.password.errors?.['minlength']">
+        Password must be at least 6 characters.
+      </div>
+    </div>
+
+    <button type="submit">LOGIN</button>
+
+    <p>
+  Don't have an account?
+  <a routerLink="/signup">Sign up</a>
+</p>
+
+  </form>
+</div>

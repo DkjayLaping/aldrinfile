@@ -1,0 +1,19 @@
+<!-- YOUR HTML IS PERFECT - No changes needed! -->
+<section class="about-container">
+  <div *ngIf="showList" class="house-list-container">
+    <h1 class="page-title">Our Units</h1>
+
+    <div class="house-list">
+      <div class="house-card" *ngFor="let house of houses" (click)="goToUnit(house.id)">
+        <div class="house-image" [ngStyle]="{ 'background-image': 'url(' + house.image + ')' }"></div>
+        <h3>{{ house.name }}</h3>
+      </div>
+    </div>
+
+    <h4 style="margin-top: 40px; max-width: 800px; margin-left: auto; margin-right: auto; opacity: 0.9;">
+      Discover your perfect home among our five thoughtfully designed units, each offering comfort, style, and a warm sense of hospitality. Whether you're looking for a cozy space to relax or a more spacious setting for your needs, every unit is carefully maintained to ensure a welcoming and enjoyable stay. Our friendly team is always ready to assist, making sure you feel valued and at ease from the moment you arrive. Choose the unit that best fits your lifestyle and experience a place where comfort meets genuine care.
+    </h4>
+  </div>
+
+  <router-outlet></router-outlet>
+</section>

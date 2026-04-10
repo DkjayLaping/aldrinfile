@@ -1,0 +1,81 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a, #1e293b, #020617);
+  color: white;
+  padding: 60px;
+  font-family: Arial, sans-serif;
+}
+
+/* Center container */
+.about-container {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Page title */
+.page-title {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 30px;
+  color: #f3f4f6;
+}
+
+/* House list flex layout */
+.house-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  align-content: center;
+  margin-bottom: 40px;
+}
+
+/* Individual house cards */
+.house-card {
+  width: 200px;
+  cursor: pointer;
+  border-radius: 15px;
+  overflow: hidden;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+  padding-bottom: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.house-card:hover {
+  transform: scale(1.05) translateY(-5px);
+  background: rgba(79, 70, 229, 0.2);
+  box-shadow: 0 8px 25px rgba(79, 70, 229, 0.3);
+}
+
+/* House image with error handling */
+.house-image {
+  width: 200px;           /* ✅ Increased width */
+  height: 250px;          /* ✅ Perfect height for 1200x1800 (2:2.5 ratio) */
+  background-size: cover; /* ✅ Keeps aspect ratio */
+  background-position: center;
+  background-color: #334155;
+  background-repeat: no-repeat;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  transition: 0.3s;
+  border-radius: 15px 15px 0 0; /* ✅ Rounded top corners */
+}
+
+.house-image:not([style*="url('assets"])::after,
+.house-image[style*="error"]::after {
+  opacity: 1;
+}
+
+/* House name */
+.house-card h3 {
+  margin: 10px 0 0 0;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+}

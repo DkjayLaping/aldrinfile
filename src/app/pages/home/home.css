@@ -1,0 +1,44 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a, #1e293b, #020617);
+  color: rgb(202, 14, 14);
+  padding: 20px;
+}
+/* Container */
+.about-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+/* House list styling */
+.house-list {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.house-card {
+  width: 200px;
+  cursor: pointer;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  transition: transform 0.3s;
+}
+
+.house-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.house-card:hover {
+  transform: scale(1.05);
+}

@@ -1,0 +1,32 @@
+<div class="contact-form">
+  <h2>Contact and Inquiry Form</h2>
+  <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+  
+    <label for="name">Name</label>
+    <input id="name" formControlName="name" placeholder="Your full name">
+    <div class="error" *ngIf="submitted && contactForm.controls.name.errors">
+      Name is required.
+    </div>
+
+    <label for="email">Email</label>
+    <input id="email" formControlName="email" placeholder="Your email">
+    <div class="error" *ngIf="submitted && contactForm.controls.email.errors">
+      <div *ngIf="contactForm.controls.email.errors['required']">Email is required.</div>
+      <div *ngIf="contactForm.controls.email.errors['email']">Invalid email format.</div>
+    </div>
+
+    <label for="subject">Subject</label>
+    <input id="subject" formControlName="subject" placeholder="Subject">
+    <div class="error" *ngIf="submitted && contactForm.controls.subject.errors">
+      Subject is required.
+    </div>
+
+    <label for="message">Message</label>
+    <textarea id="message" formControlName="message" placeholder="Your message"></textarea>
+    <div class="error" *ngIf="submitted && contactForm.controls.message.errors">
+      Message is required.
+    </div>
+
+    <button type="submit">Send Message</button>
+  </form>
+</div>
